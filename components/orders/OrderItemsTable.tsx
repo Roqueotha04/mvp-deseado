@@ -13,11 +13,11 @@ export function OrderItemsTable({ items, totalCents }: OrderItemsTableProps) {
     <table className="w-full text-left">
       <caption className="sr-only">Productos del pedido</caption>
       <thead>
-        <tr className="border-b border-line text-xs font-semibold tracking-wide text-ink-soft uppercase">
-          <th scope="col" className="pb-2 font-semibold">Sabor</th>
-          <th scope="col" className="pb-2 text-right font-semibold">Latas</th>
+        <tr className="border-b border-line text-xs text-ink-faint">
+          <th scope="col" className="pb-2 font-medium">Sabor</th>
+          <th scope="col" className="pb-2 text-right font-medium">Latas</th>
           <th scope="col" className="hidden pb-2 text-right font-semibold sm:table-cell">Precio x lata</th>
-          <th scope="col" className="pb-2 text-right font-semibold">Subtotal</th>
+          <th scope="col" className="pb-2 text-right font-medium">Subtotal</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-line">
@@ -35,11 +35,11 @@ export function OrderItemsTable({ items, totalCents }: OrderItemsTableProps) {
         ))}
       </tbody>
       <tfoot>
-        <tr className="border-t-2 border-ink/80">
-          <th scope="row" className="pt-3 font-heading text-lg font-semibold">Total</th>
+        <tr className="border-t border-line-strong">
+          <th scope="row" className="pt-3 font-semibold">Total</th>
           <td className="pt-3 text-right font-semibold tabular-nums">{totalCans}</td>
           <td className="hidden sm:table-cell" />
-          <td className="pt-3 text-right font-heading text-xl font-semibold tabular-nums">
+          <td className="pt-3 text-right text-lg font-semibold tracking-tight tabular-nums">
             {formatCurrency(totalCents)}
           </td>
         </tr>

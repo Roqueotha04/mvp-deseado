@@ -11,6 +11,7 @@ export async function listCustomers(searchTerm?: string) {
         ilike(customers.phone, pattern),
         ilike(customers.instagramHandle, pattern),
         ilike(customers.city, pattern),
+        ilike(customers.dni, pattern),
       )
     : undefined;
 

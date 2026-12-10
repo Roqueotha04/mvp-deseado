@@ -66,7 +66,12 @@ export async function findOrderDetail(orderId: string) {
   return { ...orderWithCustomer, items, events };
 }
 
-const startOfCurrentMonthInArgentina = sql`date_trunc('month', now() at time zone 'America/Argentina/Buenos_Aires') at time zone 'America/Argentina/Buenos_Aires'`;
+export async function countPendingOrders() {
+  const [result] = await getDb().select({ total: count() }).from(orders).where(eq(orders.status, "pending"));
+  return result?.total ?? 0;
+}
+
+const startOfCurrentMonthInArgentina =sql`date_trunc('month', now() at time zone 'America/Argentina/Buenos_Aires') at time zone 'America/Argentina/Buenos_Aires'`;
 
 export async function getDashboardSummary() {
   const db = getDb();

@@ -1,14 +1,13 @@
 export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 
 const baseClasses =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-[transform,box-shadow,background-color] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-10 items-center justify-center gap-2 rounded-control px-4 text-sm font-semibold whitespace-nowrap transition-[background-color,border-color,color,box-shadow] disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    "bg-sun text-ink shadow-offset hover:-translate-x-px hover:-translate-y-px active:translate-x-0.5 active:translate-y-0.5 active:shadow-offset-pressed",
-  secondary: "border border-ink/25 bg-paper text-ink hover:border-ink/50",
-  danger: "border border-coral/40 bg-paper text-coral-deep hover:bg-coral hover:text-paper",
-  ghost: "text-ink-soft hover:bg-ink/5 hover:text-ink",
+  primary: "bg-ink text-paper shadow-control hover:bg-ink/90 active:bg-ink",
+  secondary: "border border-line-strong bg-paper text-ink shadow-control hover:bg-muted",
+  danger: "border border-coral/30 bg-paper text-coral-deep shadow-control hover:border-coral/50 hover:bg-coral/6",
+  ghost: "text-ink-soft hover:bg-muted hover:text-ink",
 };
 
 export function buttonClasses(variant: ButtonVariant = "primary", className = ""): string {

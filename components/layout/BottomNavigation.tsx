@@ -2,28 +2,43 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { isNavigationItemActive, NAVIGATION_ITEMS } from "./navigation-items";
+import { NavigationBadge } from "./NavigationBadge";
+import { findActiveItemHref, listBottomBarItems, type NavigationBadgeCounts, type WorkspaceId } from "./navigation-items";
 
-export function BottomNavigation() {
+interface BottomNavigationProps {
+  workspaceId: WorkspaceId;
+  badgeCounts: NavigationBadgeCounts;
+}
+
+export function BottomNavigation({ workspaceId, badgeCounts }: BottomNavigationProps) {
   const pathname = usePathname();
+  const items = listBottomBarItems(workspaceId);
+  const activeHref = findActiveItemHref(items, pathname);
 
   return (
     <nav
       aria-label="Secciones"
-      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-coral-deep/30 bg-coral pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 grid auto-cols-fr grid-flow-col border-t border-line bg-paper/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
     >
-      {NAVIGATION_ITEMS.map((item) => {
-        const isActive = isNavigationItemActive(item.href, pathname);
+      {items.map((item) => {
+        const isActive = item.href === activeHref;
+        const Icon = item.icon;
         return (
           <Link
             key={item.href}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex h-14 items-center justify-center font-heading text-sm font-medium ${
-              isActive ? "text-sun" : "text-paper/85"
+            className={`relative flex h-15 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium transition-colors ${
+              isActive ? "text-coral-deep" : "text-ink-faint hover:text-ink"
             }`}
           >
-            {item.label}
+            <Icon aria-hidden className="size-5" strokeWidth={isActive ? 2.25 : 1.9} />
+            {item.bottomBarLabel ?? item.label}
+            <NavigationBadge
+              count={badgeCounts[item.href]}
+              label="pendientes"
+              className="absolute top-1.5 left-1/2 ml-2"
+            />
           </Link>
         );
       })}

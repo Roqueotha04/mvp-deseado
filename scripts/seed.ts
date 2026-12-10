@@ -1,8 +1,10 @@
 import "./load-env";
+import { sql } from "drizzle-orm";
 import { hashPassword } from "@/lib/auth/password";
 import { getDb } from "@/lib/db/client";
-import { admins, products } from "@/lib/db/schema";
+import { admins, faqEntries, products } from "@/lib/db/schema";
 import { DESEADO_CATALOG } from "./data/deseado-catalog";
+import { DESEADO_FAQ } from "./data/deseado-faq";
 
 function readRequiredEnv(name: string): string {
   const value = process.env[name];
@@ -24,18 +26,36 @@ async function seedAdmin() {
 }
 
 async function seedCatalog() {
-  const inserted = await getDb()
+  const syncedProducts = await getDb()
     .insert(products)
     .values([...DESEADO_CATALOG])
-    .onConflictDoNothing({ target: products.slug })
+    .onConflictDoUpdate({
+      target: products.slug,
+      set: {
+        imageUrl: sql`coalesce(${products.imageUrl}, excluded.image_url)`,
+        caffeineMg: sql`coalesce(${products.caffeineMg}, excluded.caffeine_mg)`,
+        stockUnits: sql`case when ${products.stockUnits} = 0 then excluded.stock_units else ${products.stockUnits} end`,
+      },
+    })
     .returning({ name: products.name });
 
-  console.log(`Productos nuevos: ${inserted.length} de ${DESEADO_CATALOG.length}`);
+  console.log(`Catálogo sincronizado: ${syncedProducts.length} productos`);
+}
+
+async function seedFaq() {
+  const existingQuestions = await getDb().select({ question: faqEntries.question }).from(faqEntries);
+  const knownQuestions = new Set(existingQuestions.map((entry) => entry.question));
+  const missingEntries = DESEADO_FAQ.filter((entry) => !knownQuestions.has(entry.question));
+
+  if (missingEntries.length > 0) await getDb().insert(faqEntries).values([...missingEntries]);
+
+  console.log(`Preguntas frecuentes nuevas: ${missingEntries.length} de ${DESEADO_FAQ.length}`);
 }
 
 async function seed() {
   await seedAdmin();
   await seedCatalog();
+  await seedFaq();
 }
 
 seed().catch((error: unknown) => {

@@ -5,6 +5,7 @@ import {
   orderTypeEnum,
 } from "@/lib/db/schema";
 import { optionalText } from "@/lib/validation";
+import { MAX_UNITS_PER_ORDER_LINE } from "./order-limits";
 
 export const orderLineSchema = z.object({
   productId: z.uuid({ error: "Elegí un producto" }),
@@ -12,7 +13,7 @@ export const orderLineSchema = z.object({
     .number()
     .int({ error: "La cantidad tiene que ser entera" })
     .positive({ error: "La cantidad tiene que ser mayor a 0" })
-    .max(10000),
+    .max(MAX_UNITS_PER_ORDER_LINE, { error: `Máximo ${MAX_UNITS_PER_ORDER_LINE} unidades por producto` }),
 });
 
 export const orderLinesSchema = z

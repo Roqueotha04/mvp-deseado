@@ -10,3 +10,9 @@ function readErrorCode(error: unknown): string | undefined {
 export function isUniqueViolation(error: unknown): boolean {
   return readErrorCode(error) === UNIQUE_VIOLATION_CODE;
 }
+
+const CHECK_VIOLATION_CODE = "23514";
+
+export function isCheckViolation(error: unknown): boolean {
+  return readErrorCode(error) === CHECK_VIOLATION_CODE;
+}

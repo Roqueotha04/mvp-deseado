@@ -1,13 +1,13 @@
+import { Check } from "lucide-react";
 import type { OrderStatus } from "@/lib/db/schema";
 import { ORDER_STATUS_LABELS } from "@/lib/orders/labels";
 import { ORDER_STATUS_FLOW } from "@/lib/orders/status";
+import { StatusTrackMarker, type StepState } from "./StatusTrackMarker";
 
-type StepState = "done" | "current" | "upcoming";
-
-const STEP_CLASSES: Record<StepState, string> = {
-  done: "bg-sky text-paper",
-  current: "bg-sun text-ink shadow-offset",
-  upcoming: "bg-paper text-ink-soft border border-dashed border-ink/25",
+const LABEL_CLASSES: Record<StepState, string> = {
+  done: "text-ink-soft",
+  current: "font-semibold text-ink",
+  upcoming: "text-ink-faint",
 };
 
 function resolveStepState(stepIndex: number, currentIndex: number): StepState {
@@ -19,28 +19,36 @@ function resolveStepState(stepIndex: number, currentIndex: number): StepState {
 export function StatusTrack({ status }: { status: OrderStatus }) {
   if (status === "cancelled") {
     return (
-      <p className="rounded-2xl bg-ink/5 px-5 py-4 font-heading text-lg font-medium text-ink-soft">
-        Este pedido fue cancelado.
-      </p>
+      <p className="surface-card px-5 py-4 text-sm font-medium text-ink-soft">Este pedido fue cancelado.</p>
     );
   }
 
   const currentIndex = ORDER_STATUS_FLOW.indexOf(status);
 
   return (
-    <ol aria-label="Recorrido del pedido" className="flex gap-1.5 overflow-x-auto pb-1 sm:gap-2">
-      {ORDER_STATUS_FLOW.map((step, stepIndex) => {
-        const state = resolveStepState(stepIndex, currentIndex);
-        return (
-          <li
-            key={step}
-            aria-current={state === "current" ? "step" : undefined}
-            className={`min-w-28 flex-1 rounded-xl px-3 py-2.5 text-center text-sm font-semibold whitespace-nowrap ${STEP_CLASSES[state]}`}
-          >
-            {ORDER_STATUS_LABELS[step]}
-          </li>
-        );
-      })}
-    </ol>
+    <div className="surface-card overflow-x-auto px-5 py-5">
+      <ol aria-label="Recorrido del pedido" className="flex min-w-[34rem]">
+        {ORDER_STATUS_FLOW.map((step, stepIndex) => {
+          const state = resolveStepState(stepIndex, currentIndex);
+          const isLastStep = stepIndex === ORDER_STATUS_FLOW.length - 1;
+          return (
+            <li key={step} aria-current={state === "current" ? "step" : undefined} className="flex flex-1 flex-col gap-2.5">
+              <div className="flex items-center">
+                <StatusTrackMarker state={state}>
+                  {state === "done" && <Check aria-hidden className="size-3" strokeWidth={3} />}
+                </StatusTrackMarker>
+                {!isLastStep && (
+                  <span
+                    aria-hidden
+                    className={`mx-2 h-px flex-1 ${stepIndex < currentIndex ? "bg-ink/40" : "bg-line-strong"}`}
+                  />
+                )}
+              </div>
+              <span className={`pr-2 text-sm ${LABEL_CLASSES[state]}`}>{ORDER_STATUS_LABELS[step]}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }

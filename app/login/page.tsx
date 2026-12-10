@@ -6,25 +6,19 @@ export const metadata: Metadata = { title: "Ingresar" };
 
 export default function LoginPage() {
   return (
-    <main className="grid min-h-dvh lg:grid-cols-2">
-      <div className="ticket-edge relative flex min-h-56 items-center justify-center overflow-hidden bg-coral bg-bottom lg:min-h-dvh">
-        <Image
-          src="/logo-deseado.jpg"
-          alt="Deseado"
-          width={655}
-          height={655}
-          priority
-          className="w-72 sm:w-96"
-        />
-      </div>
-      <div className="flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-sm">
-          <h1 className="font-heading text-3xl font-semibold text-ink">Panel de gestión</h1>
-          <p className="mt-2 mb-8 text-ink-soft">
-            Pedidos mayoristas, minoristas y distribución, en un solo lugar.
-          </p>
-          <LoginForm />
+    <main className="flex min-h-dvh items-center justify-center px-4 py-12">
+      <div className="w-full max-w-sm">
+        <div className="surface-card overflow-hidden">
+          <div className="relative h-28 bg-coral">
+            <Image src="/logo-deseado.jpg" alt="Deseado" fill sizes="384px" priority className="object-cover" />
+          </div>
+          <div className="p-6 sm:p-8">
+            <h1 className="text-xl font-semibold tracking-tight text-ink">Ingresá al sistema</h1>
+            <p className="mt-1 mb-6 text-sm text-ink-soft">Pedidos, clientes, catálogo y atención por WhatsApp.</p>
+            <LoginForm />
+          </div>
         </div>
+        <p className="mt-6 text-center text-xs text-ink-faint">Deseado · Sistema de gestión interno</p>
       </div>
     </main>
   );

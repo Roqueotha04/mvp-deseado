@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fredoka } from "next/font/google";
+import { DM_Mono, DM_Sans } from "next/font/google";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
-
-const headingFont = Fredoka({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-heading-face",
-  display: "swap",
-});
 
 const bodyFont = DM_Sans({
   subsets: ["latin"],
   variable: "--font-body-face",
+  display: "swap",
+});
+
+const monoFont = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono-face",
   display: "swap",
 });
 
@@ -23,8 +24,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${headingFont.variable} ${bodyFont.variable} h-full antialiased`}>
-      <body className="min-h-full font-body">{children}</body>
+    <html lang="es" className={`${bodyFont.variable} ${monoFont.variable} h-full antialiased`}>
+      <body className="min-h-full font-body text-[0.9375rem]">
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

@@ -1,29 +1,34 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { isNavigationItemActive, NAVIGATION_ITEMS } from "./navigation-items";
+import { findActiveItemHref, listWorkspaceItems, WORKSPACES, type NavigationBadgeCounts, type WorkspaceId } from "./navigation-items";
+import { SidebarLink } from "./SidebarLink";
 
-export function SidebarNavigation() {
+interface SidebarNavigationProps {
+  workspaceId: WorkspaceId;
+  badgeCounts: NavigationBadgeCounts;
+}
+
+export function SidebarNavigation({ workspaceId, badgeCounts }: SidebarNavigationProps) {
   const pathname = usePathname();
+  const activeHref = findActiveItemHref(listWorkspaceItems(workspaceId), pathname);
 
   return (
-    <nav aria-label="Secciones" className="flex flex-col gap-1">
-      {NAVIGATION_ITEMS.map((item) => {
-        const isActive = isNavigationItemActive(item.href, pathname);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={isActive ? "page" : undefined}
-            className={`rounded-xl px-4 py-2.5 font-heading text-lg font-medium transition-colors ${
-              isActive ? "bg-paper text-coral-deep" : "text-paper/85 hover:bg-paper/12 hover:text-paper"
-            }`}
-          >
-            {item.label}
-          </Link>
-        );
-      })}
+    <nav aria-label="Secciones" className="flex flex-col gap-6">
+      {WORKSPACES[workspaceId].sections.map((section) => (
+        <div key={section.title}>
+          <p className="mb-1.5 px-3 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink-faint uppercase">
+            {section.title}
+          </p>
+          <ul className="flex flex-col gap-0.5">
+            {section.items.map((item) => (
+              <li key={item.href}>
+                <SidebarLink item={item} isActive={item.href === activeHref} badgeCount={badgeCounts[item.href]} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 }

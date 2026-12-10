@@ -47,6 +47,15 @@ export function CustomerForm({ customer }: { customer?: Customer }) {
           defaultValue={customer?.instagramHandle ?? ""}
           errors={errors?.instagramHandle}
         />
+        <TextField
+          name="dni"
+          label="DNI"
+          inputMode="numeric"
+          autoComplete="off"
+          hint="Solo números"
+          defaultValue={customer?.dni ?? ""}
+          errors={errors?.dni}
+        />
         <TextField name="email" type="email" label="Email" defaultValue={customer?.email ?? ""} errors={errors?.email} />
         <TextField name="city" label="Ciudad" defaultValue={customer?.city ?? ""} />
         <TextField

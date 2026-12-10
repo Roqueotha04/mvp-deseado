@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { customerSegmentEnum } from "@/lib/db/schema";
 import { optionalText, requiredText } from "@/lib/validation";
-import { normalizeInstagramHandle, normalizePhone } from "./contact-normalization";
+import { normalizeDni, normalizeInstagramHandle, normalizePhone } from "./contact-normalization";
 
 export const customerInputSchema = z
   .object({
@@ -16,6 +16,13 @@ export const customerInputSchema = z
     ),
     instagramHandle: optionalText.transform((handle) =>
       handle ? normalizeInstagramHandle(handle) : null,
+    ),
+    dni: optionalText.pipe(
+      z
+        .string()
+        .transform(normalizeDni)
+        .pipe(z.string().regex(/^\d{7,8}$/, { error: "El DNI tiene 7 u 8 números" }))
+        .nullable(),
     ),
     email: optionalText.pipe(z.email({ error: "Email inválido" }).nullable()),
     address: optionalText,
@@ -35,6 +42,7 @@ export function parseCustomerForm(formData: FormData) {
     segment: formData.get("segment"),
     phone: formData.get("phone"),
     instagramHandle: formData.get("instagramHandle"),
+    dni: formData.get("dni"),
     email: formData.get("email"),
     address: formData.get("address"),
     city: formData.get("city"),

@@ -28,9 +28,9 @@ export function OrderLineRow({
   const subtotal = unitPriceCents === null ? null : unitPriceCents * line.quantity;
 
   return (
-    <li className="grid grid-cols-[1fr_6rem] gap-x-3 gap-y-2 rounded-xl bg-cream p-3 sm:grid-cols-[1fr_7rem_8rem_auto] sm:items-end">
+    <li className="grid grid-cols-[1fr_6rem] gap-x-3 gap-y-2 rounded-control border border-line bg-muted/50 p-3 sm:grid-cols-[1fr_7rem_8rem_auto] sm:items-end">
       <div className="col-span-2 flex flex-col gap-1 sm:col-span-1">
-        <label htmlFor={productFieldId} className="text-xs font-semibold text-ink-soft">
+        <label htmlFor={productFieldId} className="text-xs font-medium text-ink-soft">
           Producto {lineNumber}
         </label>
         <select
@@ -48,7 +48,7 @@ export function OrderLineRow({
         </select>
       </div>
       <div className="flex flex-col gap-1">
-        <label htmlFor={quantityFieldId} className="text-xs font-semibold text-ink-soft">
+        <label htmlFor={quantityFieldId} className="text-xs font-medium text-ink-soft">
           Latas
         </label>
         <input
@@ -61,14 +61,14 @@ export function OrderLineRow({
           className={`${inputClasses} tabular-nums`}
         />
       </div>
-      <p className="self-center text-right font-semibold text-ink tabular-nums sm:self-end sm:pb-2.5">
+      <p className="self-center text-right font-medium text-ink tabular-nums sm:self-end sm:pb-2.5">
         {subtotal === null ? "—" : formatCurrency(subtotal)}
       </p>
       {canRemove && (
         <button
           type="button"
           onClick={onRemove}
-          className="col-span-2 justify-self-start text-sm font-semibold text-coral-deep hover:underline sm:col-span-1 sm:pb-2.5"
+          className="col-span-2 justify-self-start text-sm font-medium text-coral-deep hover:underline sm:col-span-1 sm:pb-2.5"
         >
           Quitar
         </button>

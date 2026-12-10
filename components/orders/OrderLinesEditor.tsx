@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 import type { OrderType } from "@/lib/db/schema";
 import { resolveUnitPriceCents } from "@/lib/orders/pricing";
@@ -30,7 +31,7 @@ export function OrderLinesEditor({ products, orderType, initialLines = [], error
 
   return (
     <fieldset className="flex flex-col gap-3">
-      <legend className="mb-2 text-sm font-semibold text-ink">Productos</legend>
+      <legend className="mb-2 text-sm font-medium text-ink">Productos</legend>
       <input type="hidden" name="lines" value={serializedLines} />
       <ul className="flex flex-col gap-2">
         {lines.map((line, index) => (
@@ -48,12 +49,17 @@ export function OrderLinesEditor({ products, orderType, initialLines = [], error
       </ul>
       {errors?.[0] && <p className="text-sm text-coral-deep">{errors[0]}</p>}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-        <button type="button" onClick={addLine} className="text-sm font-semibold text-sky hover:underline">
-          + Agregar otro sabor
+        <button
+          type="button"
+          onClick={addLine}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-sky hover:underline"
+        >
+          <Plus aria-hidden className="size-4" />
+          Agregar otro sabor
         </button>
         <p className="text-right">
-          <span className="block text-xs text-ink-soft">{totalCans} latas · total estimado</span>
-          <span className="font-heading text-2xl font-semibold text-ink tabular-nums">
+          <span className="block text-xs text-ink-faint">{totalCans} latas · total estimado</span>
+          <span className="text-xl font-semibold tracking-tight text-ink tabular-nums">
             {formatCurrency(totalCents)}
           </span>
         </p>

@@ -1,11 +1,9 @@
 import Link from "next/link";
+import { filterChipClasses } from "@/components/ui/filter-chip-styles";
 import { orderStatusEnum } from "@/lib/db/schema";
 import { ORDER_STATUS_LABELS } from "@/lib/orders/labels";
 import { buildOrderFilterHref, type OrderFilters } from "@/lib/orders/order-filters";
 
-const chipClasses = "shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors";
-const activeChipClasses = "bg-ink text-paper";
-const idleChipClasses = "border border-line bg-paper text-ink-soft hover:border-ink/40 hover:text-ink";
 
 export function StatusFilterChips({ filters }: { filters: OrderFilters }) {
   const chips = [
@@ -24,7 +22,7 @@ export function StatusFilterChips({ filters }: { filters: OrderFilters }) {
           key={chip.label}
           href={chip.href}
           aria-current={chip.isActive ? "page" : undefined}
-          className={`${chipClasses} ${chip.isActive ? activeChipClasses : idleChipClasses}`}
+          className={filterChipClasses(chip.isActive)}
         >
           {chip.label}
         </Link>

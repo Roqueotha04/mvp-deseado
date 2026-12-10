@@ -28,7 +28,7 @@ export async function login(_previousState: FormState, formData: FormData): Prom
   if (!passwordMatches) return INVALID_CREDENTIALS;
 
   await createSession(admin.id, admin.name);
-  redirect("/");
+  redirect("/espacios");
 }
 
 export async function logout(): Promise<void> {

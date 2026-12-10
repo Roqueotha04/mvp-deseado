@@ -23,9 +23,8 @@ export function ProductForm({ product }: { product?: Product }) {
         <TextField name="name" label="Sabor" required defaultValue={product?.name} errors={errors?.name} />
         <TextField
           name="imageUrl"
-          type="url"
-          label="Foto (link)"
-          placeholder="https://"
+          label="Foto"
+          placeholder="https://… o /productos/sabor.webp"
           defaultValue={product?.imageUrl ?? ""}
           errors={errors?.imageUrl}
         />
@@ -69,6 +68,17 @@ export function ProductForm({ product }: { product?: Product }) {
           defaultValue={product?.volumeMl ?? ""}
           errors={errors?.volumeMl}
         />
+        <TextField
+          name="stockUnits"
+          type="number"
+          inputMode="numeric"
+          min={0}
+          step={1}
+          label="Stock (latas)"
+          required
+          defaultValue={product?.stockUnits ?? ""}
+          errors={errors?.stockUnits}
+        />
         <TextAreaField
           name="description"
           label="Descripción"
@@ -76,12 +86,12 @@ export function ProductForm({ product }: { product?: Product }) {
           className="sm:col-span-2"
         />
       </div>
-      <label className="flex items-center gap-3 text-sm font-semibold text-ink">
+      <label className="flex items-center gap-3 text-sm font-medium text-ink">
         <input
           type="checkbox"
           name="isActive"
           defaultChecked={product?.isActive ?? true}
-          className="size-5 accent-sky"
+          className="size-4 rounded accent-ink"
         />
         Disponible para pedidos
       </label>

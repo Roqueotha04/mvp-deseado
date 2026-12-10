@@ -16,6 +16,17 @@ const dateFormatter = new Intl.DateTimeFormat("es-AR", {
   timeZone: "America/Argentina/Buenos_Aires",
 });
 
+const longDateFormatter = new Intl.DateTimeFormat("es-AR", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  timeZone: "America/Argentina/Buenos_Aires",
+});
+
+export function formatLongDate(date: Date): string {
+  return longDateFormatter.format(date);
+}
+
 export function formatCurrency(cents: number): string {
   return currencyFormatter.format(cents / 100);
 }

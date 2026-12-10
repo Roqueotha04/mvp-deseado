@@ -9,7 +9,7 @@ import { isUniqueViolation } from "@/lib/db/errors";
 import { toFieldErrors, type FormState } from "@/lib/form-state";
 
 const DUPLICATE_CONTACT: FormState = {
-  message: "Ya hay un cliente con ese teléfono o Instagram. Buscalo en la lista antes de crearlo de nuevo.",
+  message: "Ya hay un cliente con ese teléfono, Instagram o DNI. Buscalo en la lista antes de crearlo de nuevo.",
 };
 
 export async function saveCustomer(

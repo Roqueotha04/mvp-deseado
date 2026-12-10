@@ -3,20 +3,21 @@ import type { ReactNode } from "react";
 interface PanelProps {
   title?: string;
   action?: ReactNode;
+  flush?: boolean;
   className?: string;
   children: ReactNode;
 }
 
-export function Panel({ title, action, className = "", children }: PanelProps) {
+export function Panel({ title, action, flush = false, className = "", children }: PanelProps) {
   return (
-    <section className={`rounded-2xl border border-line bg-paper p-5 sm:p-6 ${className}`}>
+    <section className={`surface-card overflow-hidden ${className}`}>
       {(title || action) && (
-        <header className="mb-4 flex items-center justify-between gap-3">
-          {title && <h2 className="font-heading text-lg font-semibold text-ink">{title}</h2>}
+        <header className="flex min-h-13 items-center justify-between gap-3 border-b border-line px-5 py-3">
+          {title && <h2 className="text-[0.9375rem] font-semibold text-ink">{title}</h2>}
           {action}
         </header>
       )}
-      {children}
+      <div className={flush ? "" : "p-5 sm:p-6"}>{children}</div>
     </section>
   );
 }

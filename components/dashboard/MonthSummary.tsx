@@ -1,3 +1,4 @@
+import { Panel } from "@/components/ui/Panel";
 import { formatCurrency } from "@/lib/format";
 
 interface MonthSummaryProps {
@@ -7,21 +8,19 @@ interface MonthSummaryProps {
 
 export function MonthSummary({ orderCount, revenueCents }: MonthSummaryProps) {
   return (
-    <section
-      aria-label="Resumen del mes"
-      className="flex flex-col gap-4 rounded-2xl bg-sky px-6 py-5 text-paper sm:flex-row sm:items-center sm:gap-10"
-    >
-      <p className="font-heading text-lg font-medium text-paper/90">Este mes</p>
-      <p>
-        <span className="block font-heading text-3xl font-semibold tabular-nums">{orderCount}</span>
-        <span className="text-sm text-paper/80">pedidos (sin cancelados)</span>
-      </p>
-      <p>
-        <span className="block font-heading text-3xl font-semibold tabular-nums">
-          {formatCurrency(revenueCents)}
-        </span>
-        <span className="text-sm text-paper/80">vendidos</span>
-      </p>
-    </section>
+    <Panel title="Este mes">
+      <dl className="flex flex-col gap-4">
+        <div>
+          <dt className="text-xs text-ink-faint">Vendido</dt>
+          <dd className="mt-1 text-2xl font-semibold tracking-tight text-ink tabular-nums">
+            {formatCurrency(revenueCents)}
+          </dd>
+        </div>
+        <div className="border-t border-line pt-4">
+          <dt className="text-xs text-ink-faint">Pedidos sin cancelar</dt>
+          <dd className="mt-1 text-2xl font-semibold tracking-tight text-ink tabular-nums">{orderCount}</dd>
+        </div>
+      </dl>
+    </Panel>
   );
 }

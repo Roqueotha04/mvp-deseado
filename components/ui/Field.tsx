@@ -13,7 +13,7 @@ export function Field({ id, label, hint, errors, className = "", children }: Fie
   const errorMessage = errors?.[0];
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
-      <label htmlFor={id} className="text-sm font-semibold text-ink">
+      <label htmlFor={id} className="text-sm font-medium text-ink">
         {label}
       </label>
       {children}
@@ -22,7 +22,7 @@ export function Field({ id, label, hint, errors, className = "", children }: Fie
           {errorMessage}
         </p>
       ) : (
-        hint && <p className="text-xs text-ink-soft">{hint}</p>
+        hint && <p className="text-xs text-ink-faint">{hint}</p>
       )}
     </div>
   );

@@ -8,6 +8,13 @@ import {
   requiredText,
 } from "@/lib/validation";
 
+const requiredStockUnits = requiredText("Ingresá el stock en latas").pipe(
+  z.coerce
+    .number<string>({ error: "Tiene que ser un número" })
+    .int({ error: "Tiene que ser un número entero" })
+    .nonnegative({ error: "El stock no puede ser negativo" }),
+);
+
 export const productInputSchema = z.object({
   name: requiredText("Ingresá el nombre del producto"),
   description: optionalText,
@@ -15,10 +22,14 @@ export const productInputSchema = z.object({
   volumeMl: optionalNonNegativeInteger,
   retailPriceCents: requiredPriceInCents,
   wholesalePriceCents: optionalPriceInCents,
-  imageUrl: z.preprocess(
-    (value) => (typeof value === "string" && value.trim() !== "" ? value.trim() : null),
-    z.url({ error: "Tiene que ser un link válido (https://…)" }).nullable(),
+  imageUrl: optionalText.pipe(
+    z
+      .union([z.url(), z.string().regex(/^\/[\w\-./]+$/)], {
+        error: "Usá un link (https://…) o una ruta del sitio (/productos/sabor.webp)",
+      })
+      .nullable(),
   ),
+  stockUnits: requiredStockUnits,
   isActive: checkbox,
 });
 
@@ -33,6 +44,7 @@ export function parseProductForm(formData: FormData) {
     retailPriceCents: formData.get("retailPrice"),
     wholesalePriceCents: formData.get("wholesalePrice"),
     imageUrl: formData.get("imageUrl"),
+    stockUnits: formData.get("stockUnits"),
     isActive: formData.get("isActive"),
   });
 }
