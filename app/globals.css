@@ -1,34 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-
-  --primary: #1a1a1a;
-  --primary-foreground: #ffffff;
-  --secondary: #4a4a4a;
-  --accent: #f4f4f5;
+  --cream: #fdf5ea;
+  --paper: #ffffff;
+  --ink: #1d2b53;
+  --ink-soft: #4f5b7c;
+  --coral: #e84855;
+  --coral-deep: #c9333f;
+  --sun: #f6c915;
+  --sky: #2f78b7;
+  --leaf: #2e8a5e;
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
+  --color-leaf: var(--leaf);
+  --color-line: var(--line);
 
   --font-heading: var(--font-heading-face);
   --font-body: var(--font-body-face);
-}
 
-html {
-  scroll-behavior: smooth;
+  --shadow-offset: 3px 3px 0 var(--sky);
+  --shadow-offset-pressed: 1px 1px 0 var(--sky);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+.ticket-edge {
+  background-image: repeating-linear-gradient(90deg, var(--sun) 0 12px, transparent 12px 22px);
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
 }
 
 @keyframes shimmer {
@@ -39,10 +56,15 @@ body {
 .img-shimmer {
   background: linear-gradient(
     90deg,
-    var(--accent) 0%,
-    color-mix(in srgb, var(--accent), var(--foreground) 6%) 40%,
-    var(--accent) 80%
+    var(--cream) 0%,
+    color-mix(in srgb, var(--cream), var(--ink) 6%) 40%,
+    var(--cream) 80%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-shimmer { animation: none; }
+  * { transition-duration: 0ms !important; }
 }
