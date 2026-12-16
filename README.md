@@ -1,6 +1,6 @@
 # Deseado — Sistema de gestión
 
-Panel para gestionar pedidos minoristas, mayoristas y de distribución de Deseado, con trazabilidad de cada cambio de estado.
+Panel para gestionar pedidos minoristas, mayoristas y de distribución de Deseado, con trazabilidad de cada cambio de estado
 
 ## Puesta en marcha
 
